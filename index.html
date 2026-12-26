@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ledgerline · Sales & customer analytics</title><link rel="stylesheet" href="/style.css">
+<header><nav><div class="brand"><span class="mark"><svg width="23" height="23" viewBox="0 0 22 22" stroke="currentColor" stroke-width="4"><path d="M4 19V9 M11 19V3 M18 19V6"/></svg></span>Ledgerline</div><span class="tag">Synthetic retail data · INR</span></nav></header>
+<main><div class="spread"><div><h1>Sales overview</h1><p>Explore sales trends and customer activity across India.</p></div><button id="save" class="primary" disabled>↓ &nbsp; Export CSV</button></div>
+<form class="row" id="filters"><select name="year" aria-label="Year"><option>2025</option><option>2024</option></select>
+<select name="region" aria-label="Region"><option value="All">All regions</option><option>North</option><option>West</option><option>East</option><option>South</option></select>
+<select name="category" aria-label="Category"><option value="All">All categories</option><option>Technology</option><option>Apparel</option><option>Home</option><option>Beauty</option><option>Sports</option></select>
+<button type="reset">Reset</button></form><p role="alert" class="error" id="error"></p>
+<div id="results" hidden><div id="stats" class="grid"></div>
+<div class="grid charts"><section class="panel"><div class="spread"><h2>Monthly trend</h2><select id="metric" aria-label="Chart metric"><option value="revenue">Revenue</option><option value="orders">Orders</option><option value="churn">Inactivity rate</option></select></div>
+<div id="plot"></div><p id="detail" aria-live="polite"></p></section>
+<section class="panel"><h2>Revenue by category</h2><p class="small">Ranked by share of sales</p><div id="ranking"></div></section></div>
+<section class="panel"><div class="spread"><h2>Monthly breakdown</h2><span class="muted small">Growth compares sales with the prior month</span></div><div class="scroll"><table><thead><tr><th>Month</th><th>Revenue</th><th>Growth</th><th>Orders</th><th>Buyers</th><th>Inactivity</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="small explanation">Inactivity is a churn estimate within the current filters. It counts buyers from the previous 90-day window who made no purchase in the latest 90 days. A dash indicates insufficient history or a zero baseline.</p></section>
+<details class="panel"><summary>Data quality · full dataset</summary><p id="audit"></p></details></div></main><script src="/app.js"></script></html>

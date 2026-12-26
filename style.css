@@ -1,0 +1,66 @@
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+button,select,input,textarea{font:inherit;color:inherit}
+button,select,.button{cursor:pointer}
+button,.button,select,input,textarea{padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:white;max-width:100%}
+button,.button{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;text-decoration:none;font-size:14px;transition:.15s}
+button:hover,.button:hover{filter:brightness(.96);border-color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+button:disabled{opacity:.48;cursor:default}
+.primary{background:var(--accent);color:white;border-color:transparent}
+header{border-bottom:1px solid var(--line);background:white}
+nav,main{width:min(1160px,92%);margin:auto}
+nav,.row,.spread,.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+nav,.spread{justify-content:space-between}
+nav{padding:17px 0}
+.brand{font-size:22px;letter-spacing:-.8px;font-weight:750;gap:9px}
+.mark{display:grid;place-items:center;border-radius:11px;background:var(--accent);width:37px;height:37px;color:white}
+svg{vertical-align:middle;flex:none}
+main{padding:36px 0 60px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(29px,4vw,40px);letter-spacing:-1.6px;line-height:1.18;margin-bottom:8px}
+h2{font-size:19px;letter-spacing:-.5px}
+h3{font-size:15px}
+p,small,.muted{color:var(--sub)}
+small,.small{font-size:13px}
+.label{font-size:11px;text-transform:uppercase;letter-spacing:1.6px;font-weight:750;color:var(--accent)}
+.panel{padding:24px;background:white;border:1px solid var(--line);border-radius:18px;min-width:0;box-shadow:0 3px 5px #16223a03}
+.grid{display:grid;gap:20px}
+.tag{border-radius:30px;display:inline-block;padding:5px 11px;font-weight:600;font-size:12px;background:var(--light);color:var(--accent)}
+label{font-weight:600;display:block}
+input,textarea,select{font-weight:400;font-size:14px}
+textarea{resize:vertical;width:100%}
+[hidden]{display:none!important}
+.error{color:#a32e28;font-weight:500}
+@media(max-width:650px){main{padding:24px 0 40px}.panel{padding:17px}.grid{gap:14px}nav{padding:12px 0}nav .muted{display:none}.brand{font-size:20px}}
+:root{--bg:#f2f6f6;--ink:#112e33;--sub:#50696e;--line:#dbe5e6;--accent:#006958;--light:#daf4ea}
+header{background:#102e33;color:white}
+.mark{background:#a1edca;color:#10332c}
+nav .tag{color:#b4f3db;background:#28484a}
+#filters{margin:24px 0 18px;gap:8px}
+#filters select{flex:0 1 auto}
+#stats{grid-template-columns:repeat(4,1fr);gap:14px}
+#stats .panel{padding:19px}
+#stats strong{font-size:clamp(21px,2.2vw,29px);display:block;letter-spacing:-1px;margin:6px 0;font-variant-numeric:tabular-nums}
+.charts{grid-template-columns:1.75fr 1fr;margin:18px 0}
+#plot{margin:26px 0 20px;display:flex;gap:1.8%;height:270px;background:repeating-linear-gradient(#e6ebec 0 1px, transparent 1px 60px)}
+#plot button{flex:1;min-width:0;display:flex;flex-direction:column;background:none;padding:0;justify-content:end;border:0;font-weight:500;font-size:12px;color:var(--sub)}
+#plot span{display:flex;width:90%;align-items:end;flex:1}
+i{display:block;background:#8cdac1;width:100%;border-radius:6px 6px 0 0}
+#plot [aria-pressed=true] i{background:var(--accent)}
+#detail{font-weight:600;background:#f3f7f6;padding:9px 14px;border-radius:10px;color:var(--accent);white-space:pre-wrap}
+#ranking .spread{margin-top:14px;font-size:14px}
+.track{margin:5px 0 1px;border-radius:6px;background:#ecf2f1;overflow:hidden}
+.track i{height:7px;border-radius:6px;background:var(--accent)}
+.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;text-align:right;margin:17px 0;font-variant-numeric:tabular-nums;font-size:14px;white-space:nowrap}
+td,th{padding:11px 10px;border-bottom:1px solid var(--line)}
+th{background:#f4f7f8;color:var(--sub);font-weight:600}
+td:first-child,th:first-child{text-align:left}
+td:nth-child(3){color:var(--accent)}
+td.loss{color:#a4412b}
+details{margin-top:18px}
+summary{cursor:pointer;font-weight:600}
+details p{margin-top:12px}
+@media(max-width:950px){#stats{grid-template-columns:1fr 1fr}.charts{grid-template-columns:1fr}}
+@media(max-width:560px){#stats .panel{padding:12px}#stats{gap:8px}#stats strong{font-size:18px}#stats p,#stats small{font-size:12px}#plot button{font-size:10px}#plot{gap:1%;height:210px}select,button{padding:9px}#filters select{flex:auto}#detail{font-size:13px}}
